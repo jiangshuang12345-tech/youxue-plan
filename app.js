@@ -6,7 +6,7 @@ const paths={
  unlock:{name:'课程逐步解锁',nodes:['entry','placement','state1','trial','state2','saved','state3','state4','course']},
  weekly:{name:'计划版周课程',nodes:['course','active','planned','week','swipe','next','prev','weekSync']},
  calendar:{name:'全部日历',nodes:['planned','week','allPlan','calendar','month','switchMonth','planDate','targetWeek','locate','planned']},
- modify:{name:'家长修改计划',nodes:['planned','settings','view','change','parentModify','parentCount','parentVersion','parentCommit','sync']},
+ modify:{name:'家长修改计划',nodes:['entry','planCard','view','change','parentModify','parentCount','parentVersion','parentCommit','sync']},
  pause:{name:'暂停与恢复',nodes:['atomic','planState','pause','preserve','reopen','generate','entry']}
 };
 const nodes=[
@@ -18,14 +18,14 @@ const nodes=[
  ['state3','学习计划按钮解锁',120,1730,'app'],['force','已付费且配置为使用？',120,1820,'decision'],['popup','强制设置计划弹窗',120,1910,'app'],['parentEdit','家长选择 3 个上课日',120,2000,'app'],['parentOpen','首次状态必须开启',120,2090,'app'],['parentSave','保存成功',120,2180,'app'],['unlock','解除强制拦截',340,2180,'system'],['state4','四张卡片全部高亮',560,1730,'app'],['course','点击系统课程',560,1820,'app'],['active','计划是否开启？',560,1910,'decision'],['planned','计划版课程列表',560,2000,'app'],
  ['week','默认定位当前周',560,2090,'app'],['swipe','左右滑动？',790,2180,'decision'],['next','查看下一周',900,2270,'app'],['prev','查看上一周',680,2270,'app'],['weekSync','日期 / 课程 / 时间轴同步',790,2360,'system'],
  ['allPlan','点击全部日历？',340,2180,'decision'],['calendar','进入全部日历',340,2270,'app'],['month','展示当前月计划日',340,2360,'app'],['switchMonth','切换月份',120,2450,'decision'],['planDate','点击有效计划日？',340,2450,'decision'],['targetWeek','计算所在自然周',340,2540,'system'],['locate','居中目标课程卡片',560,2540,'app'],
- ['settings','点击设置 / 计划卡片？',1010,2090,'decision'],['view','回显日期与启停状态',1010,2180,'app'],['change','是否修改？',1010,2270,'decision'],['parentModify','修改日期或状态',1010,2360,'app'],['parentCount','恰好选择 3 天？',1010,2450,'decision'],['parentVersion','版本是否最新？',1010,2540,'decision'],['parentCommit','保存并从当前周生效',790,2630,'system']
+ ['planCard','点击一级页学习计划卡片',1010,1910,'app'],['view','回显日期与启停状态',1010,2090,'app'],['change','是否修改？',1010,2180,'decision'],['parentModify','修改日期或状态',1010,2270,'app'],['parentCount','恰好选择 3 天？',1010,2360,'decision'],['parentVersion','版本是否最新？',1010,2450,'decision'],['parentCommit','保存并从当前周生效',790,2540,'system']
 ];
 const edges=[
  ['start','console'],['console','auth'],['auth','readonly','否'],['readonly','end'],['auth','usage','是'],['usage','disable','不使用'],['disable','confirmOff','是'],['disable','saveOff','否'],['confirmOff','saveOff','确认'],['saveOff','keep'],['keep','hide'],['hide','old'],['old','log'],['log','end'],
  ['usage','history','使用'],['history','set','否'],['history','restore','是'],['set','edit'],['restore','edit'],['edit','count'],['count','edit','否'],['count','status','是'],['status','save'],['save','version'],['version','restore','否'],['version','atomic','是'],['atomic','sync'],['sync','log'],['atomic','planState'],['planState','generate','开启'],['planState','pause','暂停'],['pause','preserve'],['preserve','reopen'],['reopen','generate','是'],['generate','entry'],
  ['entry','placement'],['placement','state1','否'],['state1','trial'],['placement','trial','是'],['trial','state2','否'],['state2','saved'],['trial','saved','是'],['saved','state3','否'],['state3','force'],['force','popup','是'],['popup','parentEdit'],['parentEdit','parentOpen'],['parentOpen','parentSave'],['parentSave','unlock'],['unlock','state4'],['saved','state4','是'],['state4','course'],['course','active'],['active','planned','开启 / 暂停'],
  ['planned','week'],['week','swipe'],['swipe','next','左滑'],['swipe','prev','右滑'],['next','weekSync'],['prev','weekSync'],['weekSync','swipe'],['week','allPlan'],['allPlan','calendar','是'],['calendar','month'],['month','switchMonth'],['month','planDate'],['planDate','targetWeek','是'],['targetWeek','locate'],['locate','planned'],
- ['planned','settings'],['settings','view','是'],['view','change'],['change','parentModify','是'],['parentModify','parentCount'],['parentCount','parentModify','否'],['parentCount','parentVersion','是'],['parentVersion','view','否'],['parentVersion','parentCommit','是'],['parentCommit','sync']
+ ['entry','planCard'],['planCard','view'],['view','change'],['change','parentModify','是'],['parentModify','parentCount'],['parentCount','parentModify','否'],['parentCount','parentVersion','是'],['parentVersion','view','否'],['parentVersion','parentCommit','是'],['parentCommit','sync']
 ];
 const rules=[
  ['顺序','定级测评 → 试听课 → 设置学习计划 → 系统课程。',['unlock','force']],['同源','CC、LP 与家长端按学生 ID 读写同一份计划。',['console','modify']],['三天','每周必须且只能选择 3 个上课日。',['console','force','modify']],['强制','已付费且满足条件时必须设置，首次状态为开启。',['force']],['暂停','仅停止未来计划与提醒，保留日期、课程及历史。',['pause']],['恢复','关闭后进入原版列表，重新启用可恢复原计划。',['off','pause']],['并发','使用数据版本校验，旧版本不得覆盖新版本。',['console','modify']],['审计','管台操作记录来源、操作人、时间、结果及前后值。',['off','console']],['日历','仅有效计划日可点击，并定位对应周与课程卡片。',['calendar']]

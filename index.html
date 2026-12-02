@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="优学 App 学习计划 V1.1 交互流程图">
+  <title>学习计划 · 交互流程图</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">优</span><div><strong>优学 App</strong><small>学习计划 · V1.1</small></div></div>
+    <div class="top-actions"><span class="date">更新于 2026.12.01</span><button id="resetBtn" class="ghost">查看完整流程</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">INTERACTIVE FLOW MAP</p><h1>学习计划完整流程图</h1><p class="subtitle">选择一条业务路径，相关节点与连线会立即高亮；也可以直接点击流程节点，聚焦它所属的路径。</p></div>
+      <div class="stats"><div><b>3</b><span>覆盖端</span></div><div><b>8</b><span>核心路径</span></div><div><b>3 天</b><span>每周上课日</span></div></div>
+    </section>
+
+    <section class="path-panel" aria-label="业务路径选择">
+      <div class="panel-title"><span>选择业务路径</span><em id="activeHint">当前：完整流程</em></div>
+      <div id="pathFilters" class="path-filters"></div>
+    </section>
+
+    <section class="flow-shell">
+      <div class="flow-toolbar">
+        <div class="legend"><span><i class="dot console"></i>管台</span><span><i class="dot app"></i>App</span><span><i class="dot decision"></i>判断</span><span><i class="dot system"></i>系统</span></div>
+        <div class="zoom-actions"><button id="zoomOut" aria-label="缩小">−</button><span id="zoomText">100%</span><button id="zoomIn" aria-label="放大">＋</button></div>
+      </div>
+      <div id="viewport" class="viewport">
+        <div id="canvas" class="canvas">
+          <svg id="edges" aria-hidden="true"></svg>
+          <div id="nodes"></div>
+        </div>
+      </div>
+      <p class="drag-tip">可拖动画布查看完整流程 · 点击节点可聚焦路径</p>
+    </section>
+
+    <section class="rules">
+      <div class="section-heading"><div><p class="eyebrow">KEY RULES</p><h2>关键业务规则</h2></div><span>与流程图联动</span></div>
+      <div id="ruleGrid" class="rule-grid"></div>
+    </section>
+  </main>
+
+  <footer>优学 App · CC 管台 / LP 管台 / 家长端统一流程</footer>
+  <script src="app.js"></script>
+</body>
+</html>
